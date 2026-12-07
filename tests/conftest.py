@@ -14,11 +14,12 @@ def client():
     return TestClient(app)
 
 
-@pytest.fixture
+@pytest.fixture(autouse=True)
 def reset_activities():
     """
     Reset activities to their initial state before each test.
     This ensures test isolation and prevents side effects between tests.
+    Uses autouse=True to automatically apply to all tests.
     """
     # Store the original state
     original_activities = deepcopy(activities)

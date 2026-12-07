@@ -18,7 +18,7 @@ class TestRootEndpoint:
 class TestActivitiesEndpoint:
     """Tests for the activities endpoints."""
     
-    def test_get_all_activities(self, client, reset_activities):
+    def test_get_all_activities(self, client):
         """Test that GET /activities returns all activities"""
         response = client.get("/activities")
         assert response.status_code == 200
@@ -47,7 +47,7 @@ class TestActivitiesEndpoint:
 class TestSignupEndpoint:
     """Tests for the signup endpoint."""
     
-    def test_signup_new_student(self, client, reset_activities):
+    def test_signup_new_student(self, client):
         """Test that a new student can sign up for an activity"""
         response = client.post(
             "/activities/Chess Club/signup",
@@ -60,7 +60,7 @@ class TestSignupEndpoint:
         assert "newstudent@mergington.edu" in data["message"]
         assert "Chess Club" in data["message"]
     
-    def test_signup_adds_student_to_participants(self, client, reset_activities):
+    def test_signup_adds_student_to_participants(self, client):
         """Test that signup actually adds student to the participants list"""
         email = "test@mergington.edu"
         client.post(
@@ -73,7 +73,7 @@ class TestSignupEndpoint:
         activities_data = response.json()
         assert email in activities_data["Programming Class"]["participants"]
     
-    def test_signup_duplicate_student_fails(self, client, reset_activities):
+    def test_signup_duplicate_student_fails(self, client):
         """Test that a student cannot sign up twice for the same activity"""
         email = "michael@mergington.edu"
         response = client.post(
@@ -85,7 +85,7 @@ class TestSignupEndpoint:
         data = response.json()
         assert "already signed up" in data["detail"]
     
-    def test_signup_nonexistent_activity_fails(self, client, reset_activities):
+    def test_signup_nonexistent_activity_fails(self, client):
         """Test that signup fails for a non-existent activity"""
         response = client.post(
             "/activities/Nonexistent Activity/signup",
@@ -96,7 +96,7 @@ class TestSignupEndpoint:
         data = response.json()
         assert "Activity not found" in data["detail"]
     
-    def test_signup_multiple_activities(self, client, reset_activities):
+    def test_signup_multiple_activities(self, client):
         """Test that a student can sign up for multiple different activities"""
         email = "versatile@mergington.edu"
         
